@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 25th Birthday Xanchiu! 🎉</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts for a fun, celebratory look -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti CDN for the party effect -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      /* A festive, elegant purple-to-pink gradient for a 25th birthday */
+      background: linear-gradient(135deg, #dafcc3 0%, #8ec5fc 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #main-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      max-width: 90%;
+      width: 450px;
+      transition: all 0.4s ease;
+    }
+
+    h2 {
+      color: #008000;
+      font-weight: 600;
+    }
+
+    img {
+      max-width: 250px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-yes {
+      font-size: 1.2rem;
+      padding: 10px 30px;
+      border-radius: 50px;
+      background-color: #008000;
+      border: none;
+      font-weight: 600;
+      transition: transform 0.2s;
+      max-width: 200px;
+      margin : 0 10px 10px 0;
+    }
+
+    .btn-yes:hover {
+      background-color: #008000;
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      font-size: 1.2rem;
+      padding: 10px 30px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      max-width: 200px;
+      margin : 0 10px 10px 0;
+    }
+
+    .highlight-text {
+      color: #ff477e;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="main-box">
+  <h2 class="mb-3">Are you ready to celebrate your <span class="highlight-text">26th</span> Birthday?! 🎂</h2>
+
+  <!-- Starting cute birthday GIF -->
+  <img id="bday-img" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3VtNHVoY2Zud2x3dGU5bDJuZTVwaGZ3bXlxd3hmdnRzMzJ2ZnVpcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Y4P943aTJRCYfperyN/giphy.gif" alt="Cute birthday cat" />
+
+  <div class="mt-3" id="button-container">
+    <button id="yesBtn" class="btn btn-primary btn-yes me-2">Heck Yes! 🥳</button>
+    <button id="noBtn" class="btn btn-secondary btn-no">Not yet... 😴</button>
+  </div>
+</div>
+
+<script>
+  // Funny GIFs for when they click "Not yet..."
+  const imagesNo = [
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDNhNWkwNzhzbXcxZDhxcDNocjF5ZzlkcXNpMm85cWF6dGttOTk3aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/RfSvz3X7Lcj2nfT057/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaW44bW9nbmIxeW4yaTA5MHFkMDkwZ3dyYTN3a2JxZWF3M2Y2ZDM1dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fuaxMkSECODxAjmvQ4/giphy.gif",
+    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHMxd2Joc2IzMXpwM280bGxjc2MxZGtxZTBkYnBubGh1MjJzZWRoYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohjULlO4j2WZfozTi/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHk3YnA2ZzgwYm84aTRzazNldjJiczU0cnZsdWM3amZudDZvZXR2OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26Ff9rUlpfr78QySA/giphy.gif",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGxwM2t1dmsyY255bDM4OGpkaThmNjFra25paGlpaWF6NmMzeXpoeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohjUSWuZ4V1tg7eEM/giphy.gif",
+  ];
+
+  // The massive celebration GIF for the end
+  const happyImage = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTF3cnNwa2N1b3B5MWFsazJmbWJ3dXl3Z2x3MzF4ZTlsc2VmOGs3ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ov9k2PgNjBSAb29bi/giphy.gif";
+
+  const OurImage = "Us.jpeg";
+
+  let noCount = 0;
+  const img = document.getElementById("bday-img");
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const box = document.getElementById("main-box");
+
+  noBtn.addEventListener("click", () => {
+    if (noCount < 5) {
+      img.src = imagesNo[noCount];
+      noCount++;
+
+      // Make the "Not yet" button smaller
+      let scale = 1 - noCount * 0.15;
+      noBtn.style.transform = `scale(${scale})`;
+
+      // Change the text to make it funnier
+      const noTexts = ["Still sleepy?", "Come on!", "It's a party!", "Get up!", "Okay, I'm ready!"];
+      noBtn.textContent = noTexts[noCount - 1];
+
+      // After 5 times, force them to say yes
+      if (noCount === 5) {
+        noBtn.classList.remove("btn-secondary");
+        noBtn.classList.add("btn-yes");
+        noBtn.style.backgroundColor = "#ff477e";
+        noBtn.style.color = "white";
+        noBtn.style.border = "none";
+        noBtn.style.transform = "scale(1)";
+      }
+    } else {
+      startParty();
+    }
+  });
+
+  yesBtn.addEventListener("click", startParty);
+
+  function fireConfetti() {
+    var duration = 3000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#ff477e', '#8ec5fc', '#e0c3fc', '#ffd700']
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#ff477e', '#8ec5fc', '#e0c3fc', '#ffd700']
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }());
+  }
+
+  function startParty() {
+    img.src = happyImage;
+    
+    // Trigger the confetti cannon!
+    fireConfetti();
+
+    // Rebuild the box content for the final birthday message
+      box.innerHTML = `
+        <h1 style="color:#ff477e; font-weight: 700; font-size: 2.5rem;">HAPPY 26TH,<br>XANCHIU! 👑✨</h1>
+        <img src="${happyImage}" style="max-width:300px; border-radius:20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); margin-top: 15px;">
+        <p class="mt-3 fs-4" style="color: #008000;">Wishing you a day filled with joy, laughter, health, wealth and all the best! 🎉🎂</p>
+        <p class="mt-3 fs-4" style="color: #008000;">Oh, don't forget to enjoy your Starbucks ☕ and Big Mac! 🍔</p>
+        <button class="btn btn-success btn-yes mt-4" onclick="Credits()">Press Me if You're Happy!</button>
+      `;
+  }
+
+  function Credits() {
+    img.src = OurImage;
+    box.innerHTML = `
+        <h1 style="color:#ff477e; font-weight: 700; font-size: 5rem;">❤❤❤</h1>
+        <img src="${OurImage}" style="max-width:300px; border-radius:20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); margin-top: 15px;">
+        <p class="mt-3 fs-4" style="color: #008000;">With Love,<br> Your Online Bro and Sis💐</p>
+      `;
+  }
+</script>
+
+</body>
+</html>
